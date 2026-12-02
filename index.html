@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090910">
+    <title>VYBE — Your Music. Your World.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a class="brand" href="#">
+            <span class="brand-mark">V</span>
+            <span>VYBE</span>
+        </a>
+
+        <div class="side-label">MENU</div>
+
+        <nav class="main-nav">
+            <button class="nav-item active" data-view="home">
+                <span>⌂</span> Home
+            </button>
+
+            <button class="nav-item" data-view="discover">
+                <span>◈</span> Discover
+            </button>
+
+            <button class="nav-item" data-view="search">
+                <span>⌕</span> Search
+            </button>
+        </nav>
+
+        <div class="side-label">YOUR COLLECTION</div>
+
+        <nav class="main-nav">
+            <button class="nav-item" data-view="library">
+                <span>▤</span> Your library
+            </button>
+
+            <button class="nav-item" data-view="liked">
+                <span>♡</span> Liked songs
+            </button>
+        </nav>
+
+        <div class="sidebar-playlist">
+            <div class="playlist-head">
+                <span>PLAYLISTS</span>
+                <button id="newPlaylist">＋</button>
+            </div>
+
+            <button class="playlist-link">✦ Daily Rotation</button>
+            <button class="playlist-link">◉ Late Night Drive</button>
+            <button class="playlist-link">♬ Rap Essentials</button>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="profile-avatar">V</div>
+            <div>
+                <strong>Guest listener</strong>
+                <small>Free experience</small>
+            </div>
+            <span class="online-dot"></span>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="history-buttons">
+                <button>‹</button>
+                <button>›</button>
+            </div>
+
+            <div class="top-search">
+                <span>⌕</span>
+                <input
+                    id="searchInput"
+                    placeholder="What do you want to play?"
+                    autocomplete="off"
+                >
+            </div>
+
+            <button class="upgrade-button" id="uploadButton">
+                ＋ Add music
+            </button>
+
+            <input
+                type="file"
+                id="audioUpload"
+                accept="audio/*"
+                multiple
+                hidden
+            >
+
+            <button class="user-button">V</button>
+
+        </header>
+
+        <!-- HERO -->
+        <section class="hero">
+
+            <div class="hero-copy">
+
+                <div class="eyebrow">
+                    <span class="live-dot"></span>
+                    YOUR DAILY SOUNDTRACK
+                </div>
+
+                <h1>
+                    Find your<br>
+                    <span>frequency.</span>
+                </h1>
+
+                <p>
+                    Fresh sounds, future classics and the tracks
+                    that move you. Your next favourite starts here.
+                </p>
+
+                <div class="hero-actions">
+                    <button class="primary-button" id="heroPlay">
+                        ▶ &nbsp; Explore music
+                    </button>
+
+                    <button class="ghost-button" id="shuffleButton">
+                        ⤨ &nbsp; Surprise me
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="hero-art">
+
+                <div class="art-orbit orbit-a"></div>
+                <div class="art-orbit orbit-b"></div>
+
+                <div class="hero-disc">
+                    <div class="disc-inner">
+                        <span>
+                            VYBE<br>
+                            <small>VOL. 01</small>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="floating-tag tag-top">
+                    NOW PLAYING <b>✦</b>
+                </div>
+
+                <div class="floating-tag tag-bottom">
+                    <span class="mini-bars">
+                        <i></i><i></i><i></i><i></i>
+                    </span>
+                    FEEL THE SOUND
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- GENRES -->
+        <section class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">MADE FOR YOUR MOOD</div>
+                    <h2>Explore genres</h2>
+                </div>
+
+                <button class="text-button" id="allGenres">
+                    View all ↗
+                </button>
+            </div>
+
+            <div class="genre-grid">
+
+                <button class="genre-card genre-hiphop"
+                        data-genre="Hip-Hop">
+                    <span>01 / CULTURE</span>
+                    <strong>Hip-Hop</strong>
+                    <i>↗</i>
+                </button>
+
+                <button class="genre-card genre-rap"
+                        data-genre="Rap">
+                    <span>02 / BARS</span>
+                    <strong>Rap</strong>
+                    <i>↗</i>
+                </button>
+
+                <button class="genre-card genre-rnb"
+                        data-genre="R&B">
+                    <span>03 / FEEL</span>
+                    <strong>R&B</strong>
+                    <i>↗</i>
+                </button>
+
+                <button class="genre-card genre-trap"
+                        data-genre="Trap">
+                    <span>04 / ENERGY</span>
+                    <strong>Trap</strong>
+                    <i>↗</i>
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- TRACKS -->
+        <section class="content-section tracks-section"
+                 id="tracksSection">
+
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">THE SOUND OF RIGHT NOW</div>
+                    <h2 id="trackHeading">Trending tracks</h2>
+                </div>
+
+                <button class="text-button" id="showAll">
+                    See all ↗
+                </button>
+            </div>
+
+            <div class="track-list" id="trackList"></div>
+
+        </section>
+
+        <!-- DISCOVER -->
+        <section class="content-section artist-section">
+
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">FRESH DISCOVERIES</div>
+                    <h2>Made to be found</h2>
+                </div>
+            </div>
+
+            <div class="artist-banner">
+
+                <div class="artist-symbol">✳</div>
+
+                <div>
+                    <span class="eyebrow">YOUR NEXT OBSESSION</span>
+
+                    <h3>
+                        Stay curious.<br>
+                        Stay in the mix.
+                    </h3>
+
+                    <p>
+                        Add your own tracks and build a library
+                        that sounds like you.
+                    </p>
+                </div>
+
+                <button class="primary-button" id="bannerUpload">
+                    Add your tracks ↗
+                </button>
+
+            </div>
+
+        </section>
+
+        <footer>
+            © 2026 VYBE MUSIC
+            <span>MADE FOR THE LOVE OF SOUND</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- MUSIC PLAYER -->
+<div class="player">
+
+    <div class="now-playing">
+
+        <div class="cover-thumb" id="currentCover">✦</div>
+
+        <div class="now-meta">
+            <strong id="currentTitle">
+                Choose your frequency
+            </strong>
+
+            <span id="currentArtist">
+                VYBE • Welcome
+            </span>
+        </div>
+
+        <button class="like-button" id="likeCurrent">
+            ♡
+        </button>
+
+    </div>
+
+    <div class="player-center">
+
+        <div class="player-controls">
+
+            <button id="shuffleControl">⤨</button>
+            <button id="prevButton">|◀</button>
+
+            <button class="play-button" id="playButton">
+                ▶
+            </button>
+
+            <button id="nextButton">▶|</button>
+            <button id="repeatControl">↻</button>
+
+        </div>
+
+        <div class="progress-row">
+
+            <span id="currentTime">0:00</span>
+
+            <input
+                type="range"
+                id="progress"
+                min="0"
+                max="1000"
+                value="0"
+            >
+
+            <span id="duration">0:00</span>
+
+        </div>
+
+    </div>
+
+    <div class="player-extra">
+        <span>♫</span>
+
+        <input
+            type="range"
+            id="volume"
+            min="0"
+            max="100"
+            value="75"
+        >
+
+        <button id="queueButton">☷</button>
+    </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
